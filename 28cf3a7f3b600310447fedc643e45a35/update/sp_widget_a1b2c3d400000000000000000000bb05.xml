@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[function($scope) {
+    var c = this;
+    c.data.form = {};
+    c.submitted = false;
+    c.submitting = false;
+    c.error = null;
+
+    c.submit = function() {
+        if (c.submitting) return;
+        c.submitting = true;
+        c.error = null;
+        c.server.update().then(function() {
+            if (c.data.error) {
+                c.error = c.data.error;
+                c.submitting = false;
+            } else {
+                c.submitted = true;
+                c.applicationNumber = c.data.applicationNumber;
+                c.submitting = false;
+            }
+        });
+    };
+}]]></client_script>
+        <controller_as>c</controller_as>
+        <css><![CDATA[.apply-widget {
+    max-width: 680px;
+    margin: 30px auto;
+}
+.apply-widget .panel-heading {
+    background: #1976d2;
+    color: #fff;
+    border-radius: 4px 4px 0 0;
+}
+.apply-widget .panel-title {
+    font-size: 1.2em;
+    font-weight: 400;
+}
+.apply-widget .success-box {
+    text-align: center;
+    padding: 40px 20px;
+}
+.apply-widget .success-box .fa-check-circle {
+    font-size: 3em;
+    color: #4caf50;
+    margin-bottom: 14px;
+}
+.apply-widget .success-box h3 {
+    margin-bottom: 8px;
+}
+.apply-widget .back-link {
+    margin-top: 16px;
+    display: inline-block;
+}]]></css>
+        <data_table/>
+        <demo_data/>
+        <description>Form widget for applicants to submit a new admission application</description>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>applicant-portal-apply-form</id>
+        <internal>false</internal>
+        <link/>
+        <name>Applicant Portal - Apply Form</name>
+        <option_schema/>
+        <public_fields/>
+        <roles/>
+        <script><![CDATA[(function() {
+    if (input && input.submitAction) {
+        var gr = new GlideRecord('x_678201_applica_0_addmission_application');
+        gr.initialize();
+        gr.setValue('first_name', input.first_name);
+        gr.setValue('last_name', input.last_name);
+        gr.setValue('email', input.email);
+        gr.setValue('applicant_type', input.applicant_type);
+        gr.setValue('description', input.description);
+        gr.setValue('applicant', gs.getUserID());
+        gr.setValue('short_description', input.first_name + ' ' + input.last_name + ' Application');
+        gr.setValue('nationality', 'submitted');
+
+        var sysId = gr.insert();
+        if (sysId) {
+            var created = new GlideRecord('x_678201_applica_0_addmission_application');
+            created.get(sysId);
+            data.applicationNumber = created.getValue('number');
+            data.error = null;
+        } else {
+            data.error = 'Unable to submit application. Please try again.';
+        }
+    }
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-05-06 15:30:00</sys_created_on>
+        <sys_id>a1b2c3d400000000000000000000bb05</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Applicant Portal - Apply Form</sys_name>
+        <sys_package display_value="Applications" source="x_678201_applica_0">28cf3a7f3b600310447fedc643e45a35</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Applications">28cf3a7f3b600310447fedc643e45a35</sys_scope>
+        <sys_update_name>sp_widget_a1b2c3d400000000000000000000bb05</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-05-06 15:30:00</sys_updated_on>
+        <template><![CDATA[<div class="apply-widget">
+    <div class="panel panel-default">
+        <div class="panel-heading">
+            <h3 class="panel-title">Submit an Application</h3>
+        </div>
+        <div class="panel-body">
+
+            <!-- Success state -->
+            <div ng-if="c.submitted" class="success-box">
+                <div><i class="fa fa-check-circle"></i></div>
+                <h3>Application Submitted!</h3>
+                <p>Your application number is <strong>{{c.applicationNumber}}</strong>.</p>
+                <p>We will review your application and contact you via email.</p>
+                <a href="?id=my-applications" class="btn btn-primary back-link">View My Applications</a>
+            </div>
+
+            <!-- Form state -->
+            <form ng-if="!c.submitted" name="applyForm" ng-submit="c.submit()" novalidate>
+                <div class="row">
+                    <div class="col-sm-6">
+                        <div class="form-group" ng-class="{'has-error': applyForm.first_name.$invalid && applyForm.first_name.$touched}">
+                            <label for="ap_first_name">First Name <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="ap_first_name" name="first_name"
+                                   ng-model="c.data.form.first_name" required maxlength="40" />
+                            <span class="help-block" ng-show="applyForm.first_name.$invalid && applyForm.first_name.$touched">First name is required.</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="form-group" ng-class="{'has-error': applyForm.last_name.$invalid && applyForm.last_name.$touched}">
+                            <label for="ap_last_name">Last Name <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="ap_last_name" name="last_name"
+                                   ng-model="c.data.form.last_name" required maxlength="40" />
+                            <span class="help-block" ng-show="applyForm.last_name.$invalid && applyForm.last_name.$touched">Last name is required.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group" ng-class="{'has-error': applyForm.email.$invalid && applyForm.email.$touched}">
+                    <label for="ap_email">Email Address <span class="text-danger">*</span></label>
+                    <input type="email" class="form-control" id="ap_email" name="email"
+                           ng-model="c.data.form.email" required maxlength="40" />
+                    <span class="help-block" ng-show="applyForm.email.$invalid && applyForm.email.$touched">A valid email address is required.</span>
+                </div>
+
+                <div class="form-group" ng-class="{'has-error': applyForm.applicant_type.$invalid && applyForm.applicant_type.$touched}">
+                    <label for="ap_type">Applicant Type <span class="text-danger">*</span></label>
+                    <select class="form-control" id="ap_type" name="applicant_type"
+                            ng-model="c.data.form.applicant_type" required>
+                        <option value="">-- Select --</option>
+                        <option value="domestic">Domestic</option>
+                        <option value="international">International</option>
+                    </select>
+                    <span class="help-block" ng-show="applyForm.applicant_type.$invalid && applyForm.applicant_type.$touched">Please select an applicant type.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="ap_description">Personal Statement</label>
+                    <textarea class="form-control" id="ap_description" name="description"
+                              ng-model="c.data.form.description" rows="5"
+                              placeholder="Tell us about yourself and why you are applying..."></textarea>
+                </div>
+
+                <div ng-if="c.error" class="alert alert-danger">{{c.error}}</div>
+
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary" ng-disabled="applyForm.$invalid || c.submitting">
+                        <span ng-if="!c.submitting">Submit Application</span>
+                        <span ng-if="c.submitting"><i class="fa fa-spinner fa-spin"></i> Submitting...</span>
+                    </button>
+                    <a href="?id=home" class="btn btn-default" style="margin-left:8px;">Cancel</a>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>

@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sp_widget">
+    <sp_widget action="INSERT_OR_UPDATE">
+        <category>custom</category>
+        <client_script><![CDATA[function($scope) {
+    /* no client-side logic needed */
+}]]></client_script>
+        <controller_as>c</controller_as>
+        <css><![CDATA[.portal-home-hero {
+    padding: 60px 20px;
+    text-align: center;
+}
+.portal-home-hero h1 {
+    font-size: 2.4em;
+    font-weight: 300;
+    margin-bottom: 10px;
+}
+.portal-home-hero p {
+    font-size: 1.1em;
+    color: #666;
+    margin-bottom: 30px;
+}
+.portal-home-cards {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+.portal-home-card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 32px 28px;
+    width: 240px;
+    text-align: center;
+    text-decoration: none;
+    color: inherit;
+    transition: box-shadow 0.2s;
+}
+.portal-home-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    text-decoration: none;
+    color: inherit;
+}
+.portal-home-card .card-icon {
+    font-size: 2.4em;
+    margin-bottom: 14px;
+    color: #1976d2;
+}
+.portal-home-card h4 {
+    margin: 0 0 8px;
+    font-size: 1.1em;
+}
+.portal-home-card p {
+    font-size: 0.9em;
+    color: #666;
+    margin: 0;
+}]]></css>
+        <data_table/>
+        <demo_data/>
+        <description>Applicant Portal home page with navigation cards</description>
+        <docs/>
+        <field_list/>
+        <has_preview>false</has_preview>
+        <id>applicant-portal-home</id>
+        <internal>false</internal>
+        <link/>
+        <name>Applicant Portal - Home</name>
+        <option_schema/>
+        <public_fields/>
+        <roles/>
+        <script><![CDATA[(function() {
+    data.userName = gs.getUser().getFirstName() || gs.getUser().getName();
+})();]]></script>
+        <servicenow>false</servicenow>
+        <sys_class_name>sp_widget</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-05-06 15:30:00</sys_created_on>
+        <sys_id>a1b2c3d400000000000000000000dd05</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>Applicant Portal - Home</sys_name>
+        <sys_package display_value="Applications" source="x_678201_applica_0">28cf3a7f3b600310447fedc643e45a35</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Applications">28cf3a7f3b600310447fedc643e45a35</sys_scope>
+        <sys_update_name>sp_widget_a1b2c3d400000000000000000000dd05</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-05-06 15:30:00</sys_updated_on>
+        <template><![CDATA[<div class="portal-home-hero">
+    <h1>Welcome{{c.data.userName ? ', ' + c.data.userName : ''}}!</h1>
+    <p>Manage your admission applications through the Applicant Portal.</p>
+    <div class="portal-home-cards">
+        <a href="?id=apply" class="portal-home-card">
+            <div class="card-icon"><i class="fa fa-pencil-square-o"></i></div>
+            <h4>Submit Application</h4>
+            <p>Start a new admission application</p>
+        </a>
+        <a href="?id=my-applications" class="portal-home-card">
+            <div class="card-icon"><i class="fa fa-list-alt"></i></div>
+            <h4>My Applications</h4>
+            <p>View and track your existing applications</p>
+        </a>
+    </div>
+</div>]]></template>
+    </sp_widget>
+</record_update>
